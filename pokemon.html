@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Pokémon</title>
+</head>
+<body>
+
+    <button onclick="getPokemons()">Get 2 Random Pokémon</button>
+
+    <div>
+        <img id="pokemon1Img" width="150">
+        <h3 id="pokemon1Name"></h3>
+    </div>
+
+    <div>
+        <img id="pokemon2Img" width="150">
+        <h3 id="pokemon2Name"></h3>
+    </div>
+
+    <script>
+
+        async function getPokemons() {
+
+            try {
+
+                const randomId1 = Math.floor(Math.random() * 1025) + 1;
+                const randomId2 = Math.floor(Math.random() * 1025) + 1;
+
+                const response1 = await fetch(`https://pokeapi.co/api/v2/pokemon/${randomId1}`);
+                const response2 = await fetch(`https://pokeapi.co/api/v2/pokemon/${randomId2}`);
+
+                if (!response1.ok || !response2.ok) {
+                    throw new Error("Pokemon fetch failed");
+                }
+
+                const data1 = await response1.json();
+                const data2 = await response2.json();
+
+                document.getElementById("pokemon1Img").src =
+                    data1.sprites.front_default;
+                document.getElementById("pokemon1Name").textContent =
+                    data1.name;
+
+                document.getElementById("pokemon2Img").src =
+                    data2.sprites.front_default;
+                document.getElementById("pokemon2Name").textContent =
+                    data2.name;
+
+            } catch (err) {
+
+                console.log(err);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
